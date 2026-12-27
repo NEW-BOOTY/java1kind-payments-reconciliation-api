@@ -1,0 +1,35 @@
+{
+  "domain_id": "payments_reconciliation",
+  "version": "1.0.0",
+  "business_purpose": "Reconcile payment transactions against settlement records. Detect discrepancies, compute match rates, generate reconciliation reports.",
+  "uniqueness_classification": "FUNCTIONALLY_DISTINCT",
+  "operations": [
+    "submit_transactions",
+    "reconcile",
+    "get_report",
+    "list_unmatched"
+  ],
+  "entities": [
+    "Transaction",
+    "Settlement",
+    "ReconciliationReport"
+  ],
+  "business_invariants": [
+    "Settlement net_amount must equal gross_amount minus fees to the cent",
+    "A transaction cannot transition directly from settled to pending",
+    "Match rate is computed as (matched / total) * 100, never exceeds 100",
+    "Discrepancy amount = sum(unmatched transaction amounts)",
+    "Tenant isolation: a tenant can only access their own transactions and reports",
+    "Currency mismatch between transaction and settlement is always a discrepancy"
+  ],
+  "acceptance_criteria": [
+    "Submitting 10 transactions and 1 settlement produces a report with correct match_rate",
+    "A $100 transaction matched against a $101 settlement produces discrepancy_amount=1.00",
+    "Currency mismatch between transaction and settlement is detected and reported",
+    "Transactions belonging to tenant-A are not visible to tenant-B",
+    "Settlement with fees: net_amount validation rejects when gross-fees != net",
+    "State machine: settled transaction cannot go back to pending"
+  ],
+  "generated_at": "2026-11-25T09:18:38.913092+00:00",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved."
+}

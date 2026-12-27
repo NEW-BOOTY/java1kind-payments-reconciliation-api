@@ -1,0 +1,8 @@
+{
+  "schema": "domain-intelligent-api-attestation-v1",
+  "domain_id": "payments_reconciliation",
+  "content_hash": "456ce80f83d76d89b9d6039cf25bcb064f94e228eb2fe70e487eb9f27f73da56",
+  "uniqueness_classification": "FUNCTIONALLY_DISTINCT",
+  "generated_at": "2026-11-25T09:18:38.915532+00:00",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved."
+}
